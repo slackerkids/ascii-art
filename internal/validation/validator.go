@@ -12,7 +12,7 @@ var (
 	ErrArgsListExceeded = errors.New("argument list exceeded")
 
 	// Ascii validation errors
-	ErrNotASCII = errors.New("provided text is not ASCII")
+	ErrNotASCII = errors.New("provided text is not ASCII or not visible")
 )
 
 // Checks given arguments
@@ -31,7 +31,7 @@ func InputValidation(args []string) error {
 // Validates input for ascii character
 func IsASCII(s string) error {
 	for _, r := range s {
-		if r > unicode.MaxASCII {
+		if 32 > r || r > unicode.MaxASCII {
 			return fmt.Errorf("error: %w", ErrNotASCII)
 		}
 	}
