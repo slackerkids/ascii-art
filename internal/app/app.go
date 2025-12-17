@@ -1,9 +1,9 @@
 package app
 
 import (
-	"fmt"
 	"log"
 
+	"01.tomorrow-school.ai/git/bsagidan/ascii-art.git/internal/ascii"
 	"01.tomorrow-school.ai/git/bsagidan/ascii-art.git/internal/validation"
 )
 
@@ -22,5 +22,11 @@ func Run(args []string) {
 		log.Fatal(err)
 	}
 
-	fmt.Println(text)
+	fontName := "standard.txt"            // for future to enable ability for changing font
+	font, err := ascii.LoadFont(fontName) // returns *[][]string
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	ascii.Print(text, font)
 }
