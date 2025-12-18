@@ -22,8 +22,8 @@ func Run(args []string) {
 		log.Fatal(err)
 	}
 
-	fontName := "standard.txt"            // for future to enable ability for changing font
-	font, err := ascii.LoadFont(fontName) // returns *[][]string
+	fontName := "standard.txt" // for future to enable ability for changing font
+	font, err := ascii.LoadFont(fontName)
 	if err != nil {
 		log.Fatal(err)
 	}
