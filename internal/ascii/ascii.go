@@ -1,13 +1,17 @@
 package ascii
 
 import (
+	// "bufio"
 	"fmt"
+	"os"
 	"strings"
 )
 
-func LoadFont(fontName string) ([][]string, error) {
+func LoadFont(file *os.File) ([][]string, error) {
 	allowedAsciiChars := 127 - 32
 	font := make([][]string, allowedAsciiChars)
+
+	// scanner := bufio.NewScanner()
 
 	// read 8 lines then write into index of letter
 	// font[i] = []string{
