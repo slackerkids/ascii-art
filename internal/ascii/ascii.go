@@ -11,7 +11,7 @@ func LoadFont(file *os.File) ([][]string, error) {
 	allowedAsciiChars := 127 - 32
 	font := make([][]string, allowedAsciiChars)
 
-	// scanner := bufio.NewScanner()
+	// scanner := bufio.NewScanner(file)
 
 	// read 8 lines then write into index of letter
 	// font[i] = []string{

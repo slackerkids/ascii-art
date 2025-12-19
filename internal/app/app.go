@@ -21,9 +21,10 @@ func Run(args []string) error {
 		return fmt.Errorf("ascii validation: %w", err)
 	}
 
+	path := "assets/"
 	fontName := "standard.txt"
 
-	file, err := os.Open(fontName)
+	file, err := os.Open(path + fontName)
 	if err != nil {
 		return fmt.Errorf("reading file: %w", err)
 	}
@@ -33,7 +34,8 @@ func Run(args []string) error {
 		return fmt.Errorf("loading font: %w", err)
 	}
 
-	ascii.Print(text, font)
+	fmt.Println("this is font: ", font)
+	// ascii.Print(text, font)
 
 	return nil
 }
