@@ -1,23 +1,39 @@
 package ascii
 
 import (
-	// "bufio"
+	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
 )
 
+const (
+	maxAsciiChar    = 127
+	asciiSpace      = 32
+	asciiCharHeight = 8
+)
+
+var (
+	ErrincorrectFormat = errors.New("incorrect format")
+)
+
 func LoadFont(file *os.File) ([][]string, error) {
-	allowedAsciiChars := 127 - 32
+	allowedAsciiChars := maxAsciiChar - asciiSpace
 	font := make([][]string, allowedAsciiChars)
 
-	// scanner := bufio.NewScanner(file)
+	scanner := bufio.NewScanner(file)
+	for i := range allowedAsciiChars {
+		scanner.Scan()
+		for range asciiCharHeight {
+			ok := scanner.Scan()
+			if !ok {
+				return nil, fmt.Errorf("reading file %w", ErrincorrectFormat)
+			}
 
-	// read 8 lines then write into index of letter
-	// font[i] = []string{
-	// 	"     ",
-	// 	...
-	// }
+			font[i] = append(font[i], scanner.Text())
+		}
+	}
 
 	return font, nil
 }
