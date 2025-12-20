@@ -44,10 +44,14 @@ func Print(text string, font [][]string) {
 	for _, r := range text {
 		// handle newline here
 
-		var letter = font[r-32]
+		var letter = font[r-asciiSpace]
+		// enc := json.NewEncoder(os.Stdout)
+		// enc.SetIndent("", "    ")
+		// enc.Encode(letter)
 
 		for _, line := range letter {
-			builder.WriteString(line)
+			builder.WriteString(line + "\n")
+
 		}
 
 		letterToPrint := builder.String()

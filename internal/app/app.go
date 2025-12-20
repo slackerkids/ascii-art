@@ -1,7 +1,6 @@
 package app
 
 import (
-	"encoding/json"
 	"fmt"
 	"os"
 
@@ -35,9 +34,9 @@ func Run(args []string) error {
 		return fmt.Errorf("loading font: %w", err)
 	}
 
-	// ascii.Print(text, font)
-	enc := json.NewEncoder(os.Stdout)
-	enc.SetIndent("", "    ")
-	enc.Encode(font)
+	ascii.Print(text, font)
+	// enc := json.NewEncoder(os.Stdout)
+	// enc.SetIndent("", "    ")
+	// enc.Encode(font)
 	return nil
 }
