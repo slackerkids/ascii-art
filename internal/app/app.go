@@ -11,10 +11,10 @@ import (
 func Run(args []string) error {
 	err := validation.InputValidation(args)
 	if err != nil {
-		return fmt.Errorf("input validation: %w\nusage: go run ./cmd/main.go \"Text\"", err)
+		return fmt.Errorf("input validation: %w", err)
 	}
 
-	var text string = args[0]
+	text := args[0]
 
 	err = validation.IsASCII(text)
 	if err != nil {
@@ -28,16 +28,16 @@ func Run(args []string) error {
 	if err != nil {
 		return fmt.Errorf("reading file: %w", err)
 	}
+	defer file.Close()
 
-	font, err := ascii.LoadFont(file)
+	font, err := ascii.NewFont(fontName, file)
 	if err != nil {
 		return fmt.Errorf("loading font: %w", err)
 	}
 
-	ascii.Print(text, font)
+	if err := font.Print(text); err != nil {
+		return fmt.Errorf("printing ascii: %w", err)
+	}
 
-	// enc := json.NewEncoder(os.Stdout)
-	// enc.SetIndent("", "    ")
-	// enc.Encode(font)
 	return nil
 }

@@ -15,10 +15,20 @@ const (
 )
 
 var (
-	ErrincorrectFormat = errors.New("incorrect format")
+	ErrIncorrectFormat = errors.New("incorrect format")
+	ErrCharNotLoaded   = errors.New("character not loaded into font body")
 )
 
-func LoadFont(file *os.File) ([][]string, error) {
+type Font struct {
+	fontName string
+	body     [][]string
+}
+
+func NewFont(fontName string, file *os.File) (*Font, error) {
+	f := &Font{
+		fontName: fontName,
+	}
+
 	allowedAsciiChars := maxAsciiChar - asciiSpace
 	font := make([][]string, allowedAsciiChars)
 
@@ -28,33 +38,48 @@ func LoadFont(file *os.File) ([][]string, error) {
 		for range asciiCharHeight {
 			ok := scanner.Scan()
 			if !ok {
-				return nil, fmt.Errorf("reading file %w", ErrincorrectFormat)
+				return nil, fmt.Errorf("reading file %w", ErrIncorrectFormat)
 			}
 
 			font[i] = append(font[i], scanner.Text())
 		}
 	}
 
-	return font, nil
+	if err := scanner.Err(); err != nil {
+		return nil, fmt.Errorf("scanning file: %w", err)
+	}
+
+	f.body = font
+	return f, nil
 }
 
-func Print(text string, font [][]string) {
-	var result strings.Builder
+func (f Font) GetChar(r rune) []string {
+	if r < asciiSpace || r >= maxAsciiChar {
+		return nil
+	}
+	index := int(r - asciiSpace)
+
+	return f.body[index]
+}
+
+func (f Font) Print(text string) error {
+	// TODO: Make a empty string handling
+	// TODO: Make a newline handling
+	var builder strings.Builder
 
 	for i := range asciiCharHeight {
-		var builder strings.Builder
-
 		for _, r := range text {
-			character := font[r-asciiSpace]
-			line := character[i]
+			char := f.GetChar(r)
+			if char == nil {
+				return fmt.Errorf("getting character: %w", ErrCharNotLoaded)
+			}
+			line := char[i]
 
 			builder.WriteString(line)
 		}
-		lineToPrint := builder.String()
-
-		result.WriteString(lineToPrint)
-		result.WriteRune('\n')
+		builder.WriteRune('\n')
 	}
 
-	fmt.Print(result.String())
+	fmt.Print(builder.String())
+	return nil
 }
