@@ -35,6 +35,7 @@ func Run(args []string) error {
 	}
 
 	ascii.Print(text, font)
+
 	// enc := json.NewEncoder(os.Stdout)
 	// enc.SetIndent("", "    ")
 	// enc.Encode(font)

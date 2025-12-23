@@ -41,22 +41,18 @@ func LoadFont(file *os.File) ([][]string, error) {
 func Print(text string, font [][]string) {
 	var builder strings.Builder
 
+	// 1.
+
 	for _, r := range text {
-		// handle newline here
-
-		var letter = font[r-asciiSpace]
-		// enc := json.NewEncoder(os.Stdout)
-		// enc.SetIndent("", "    ")
-		// enc.Encode(letter)
-
-		for _, line := range letter {
-			builder.WriteString(line + "\n")
-
+		var character = font[r-asciiSpace]
+		
+		for _, line := range character {
+			fmt.Print(line)
+			// builder.WriteString(line)
 		}
-
-		letterToPrint := builder.String()
-		fmt.Print(letterToPrint)
+		
+		// letterToPrint := builder.String()
+		// fmt.Print(letterToPrint)
 		builder.Reset()
-		fmt.Println()
 	}
 }
