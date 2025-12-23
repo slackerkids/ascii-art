@@ -1,32 +1,43 @@
 package app
 
 import (
-	"log"
+	"fmt"
+	"os"
 
 	"01.tomorrow-school.ai/git/bsagidan/ascii-art.git/internal/ascii"
 	"01.tomorrow-school.ai/git/bsagidan/ascii-art.git/internal/validation"
 )
 
-func Run(args []string) {
-	log.SetFlags(0)
-
+func Run(args []string) error {
 	err := validation.InputValidation(args)
 	if err != nil {
-		log.Fatal(err, "\nUsage: go run ./cmd/main.go \"Text\"")
+		return fmt.Errorf("input validation: %w\nusage: go run ./cmd/main.go \"Text\"", err)
 	}
 
 	var text string = args[0]
 
 	err = validation.IsASCII(text)
 	if err != nil {
-		log.Fatal(err)
+		return fmt.Errorf("ascii validation: %w", err)
 	}
 
-	fontName := "standard.txt"            // for future to enable ability for changing font
-	font, err := ascii.LoadFont(fontName) // returns *[][]string
+	path := "assets/"
+	fontName := "standard.txt"
+
+	file, err := os.Open(path + fontName)
 	if err != nil {
-		log.Fatal(err)
+		return fmt.Errorf("reading file: %w", err)
+	}
+
+	font, err := ascii.LoadFont(file)
+	if err != nil {
+		return fmt.Errorf("loading font: %w", err)
 	}
 
 	ascii.Print(text, font)
+
+	// enc := json.NewEncoder(os.Stdout)
+	// enc.SetIndent("", "    ")
+	// enc.Encode(font)
+	return nil
 }
