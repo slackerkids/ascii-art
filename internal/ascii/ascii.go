@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strings"
 )
 
 const (
@@ -38,30 +39,22 @@ func LoadFont(file *os.File) ([][]string, error) {
 }
 
 func Print(text string, font [][]string) {
-	// var builder strings.Builder
-
-	// We need to get first line of all chars
-	// print line of all chars
-
-	// "     " = 0
+	var result strings.Builder
 
 	for i := range asciiCharHeight {
-		var lineToPrint = ""
+		var builder strings.Builder
 
 		for _, r := range text {
-			var character = font[r-asciiSpace]
-
+			character := font[r-asciiSpace]
 			line := character[i]
 
-			lineToPrint += line
-
-			
+			builder.WriteString(line)
 		}
-		fmt.Println(lineToPrint)
-	}
-}
-// builder.WriteString(line)
+		lineToPrint := builder.String()
 
-// letterToPrint := builder.String()
-// fmt.Print(letterToPrint)
-// builder.Reset()
+		result.WriteString(lineToPrint)
+		result.WriteRune('\n')
+	}
+
+	fmt.Print(result.String())
+}
