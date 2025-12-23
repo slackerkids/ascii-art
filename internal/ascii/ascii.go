@@ -39,20 +39,22 @@ func LoadFont(file *os.File) ([][]string, error) {
 }
 
 func Print(text string, font [][]string) {
-	var builder strings.Builder
+	var result strings.Builder
 
-	// 1.
+	for i := range asciiCharHeight {
+		var builder strings.Builder
 
-	for _, r := range text {
-		var character = font[r-asciiSpace]
-		
-		for _, line := range character {
-			fmt.Print(line)
-			// builder.WriteString(line)
+		for _, r := range text {
+			character := font[r-asciiSpace]
+			line := character[i]
+
+			builder.WriteString(line)
 		}
-		
-		// letterToPrint := builder.String()
-		// fmt.Print(letterToPrint)
-		builder.Reset()
+		lineToPrint := builder.String()
+
+		result.WriteString(lineToPrint)
+		result.WriteRune('\n')
 	}
+
+	fmt.Print(result.String())
 }
