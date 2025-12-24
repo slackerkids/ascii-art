@@ -63,21 +63,33 @@ func (f Font) GetChar(r rune) []string {
 }
 
 func (f Font) Print(text string) error {
-	// TODO: Make a empty string handling
-	// TODO: Make a newline handling
+	if text == "" {
+		return nil
+	}
+
 	var builder strings.Builder
 
-	for i := range asciiCharHeight {
-		for _, r := range text {
-			char := f.GetChar(r)
-			if char == nil {
-				return fmt.Errorf("getting character: %w", ErrCharNotLoaded)
-			}
-			line := char[i]
+	text = strings.ReplaceAll(text, "\\n", "\n")
+	textSlice := strings.SplitSeq(text, "\n")
 
-			builder.WriteString(line)
+	for line := range textSlice {
+		if line == "" {
+			builder.WriteRune('\n')
+			continue
 		}
-		builder.WriteRune('\n')
+
+		for i := range asciiCharHeight {
+			for _, r := range line {
+				char := f.GetChar(r)
+				if char == nil {
+					return fmt.Errorf("getting character: %w", ErrCharNotLoaded)
+				}
+				line := char[i]
+
+				builder.WriteString(line)
+			}
+			builder.WriteRune('\n')
+		}
 	}
 
 	fmt.Print(builder.String())
