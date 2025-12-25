@@ -72,9 +72,9 @@ func (f Font) GetChar(r rune) []string {
 	return f.body[index]
 }
 
-func (f Font) Print(text string) error {
+func (f Font) AsciiString(text string) (string, error) {
 	if text == "" {
-		return nil
+		return "", nil
 	}
 
 	var builder strings.Builder
@@ -92,7 +92,7 @@ func (f Font) Print(text string) error {
 			for _, r := range line {
 				char := f.GetChar(r)
 				if char == nil {
-					return fmt.Errorf("getting character: %w", ErrCharNotLoaded)
+					return "", fmt.Errorf("getting character: %w", ErrCharNotLoaded)
 				}
 				line := char[i]
 
@@ -102,8 +102,7 @@ func (f Font) Print(text string) error {
 		}
 	}
 
-	fmt.Print(builder.String())
-	return nil
+	return builder.String(), nil
 }
 
 // SplitByNewline splits a string by newline characters.
@@ -119,4 +118,12 @@ func SplitByNewline(s string) []string {
 	}
 
 	return lines
+}
+
+func (f Font) Print(text string) {
+	if text != "" {
+		return
+	}
+
+	fmt.Print(text)
 }

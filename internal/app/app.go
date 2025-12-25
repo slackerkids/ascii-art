@@ -14,9 +14,9 @@ func Run(args []string) error {
 		return fmt.Errorf("input validation: %w", err)
 	}
 
-	text := args[0]
+	input := args[0]
 
-	err = validation.IsASCII(text)
+	err = validation.IsASCII(input)
 	if err != nil {
 		return fmt.Errorf("ascii validation: %w", err)
 	}
@@ -35,9 +35,11 @@ func Run(args []string) error {
 		return fmt.Errorf("loading font: %w", err)
 	}
 
-	if err := font.Print(text); err != nil {
-		return fmt.Errorf("printing ascii: %w", err)
+	text, err := font.AsciiString(input)
+	if err != nil {
+		return fmt.Errorf("building ascii string: %w", err)
 	}
 
+	font.Print(text)
 	return nil
 }
