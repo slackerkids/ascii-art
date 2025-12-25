@@ -17,6 +17,7 @@ const (
 var (
 	ErrIncorrectFormat = errors.New("incorrect format")
 	ErrCharNotLoaded   = errors.New("character not loaded into font body")
+	ErrFileNotProvided = errors.New("given file is nil")
 )
 
 type Font struct {
@@ -25,8 +26,9 @@ type Font struct {
 }
 
 func NewFont(fontName string, file *os.File) (*Font, error) {
-	f := &Font{
-		fontName: fontName,
+	// File error handled in app. This is defensive check
+	if file == nil {
+		return nil, fmt.Errorf("checking file: %w", ErrFileNotProvided)
 	}
 
 	allowedAsciiChars := maxAsciiChar - asciiSpace
@@ -49,7 +51,10 @@ func NewFont(fontName string, file *os.File) (*Font, error) {
 		return nil, fmt.Errorf("scanning file: %w", err)
 	}
 
-	f.body = font
+	f := &Font{
+		fontName: fontName,
+		body:     font,
+	}
 	return f, nil
 }
 
