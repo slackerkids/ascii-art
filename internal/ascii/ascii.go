@@ -15,8 +15,10 @@ const (
 )
 
 var (
-	ErrIncorrectFormat = errors.New("incorrect format")
-	ErrCharNotLoaded   = errors.New("character not loaded into font body")
+	ErrIncorrectFormat     = errors.New("incorrect format")
+	ErrCharNotLoaded       = errors.New("character not loaded into font body")
+	ErrFileNotProvided     = errors.New("provided file is nil")
+	ErrFontNameNotProvided = errors.New("provided font name is empty")
 )
 
 type Font struct {
@@ -25,8 +27,13 @@ type Font struct {
 }
 
 func NewFont(fontName string, file *os.File) (*Font, error) {
-	f := &Font{
-		fontName: fontName,
+	// File and fontName related errors handled in app.go. This is defensive checks
+	if file == nil {
+		return nil, fmt.Errorf("checking file: %w", ErrFileNotProvided)
+	}
+
+	if fontName == "" {
+		return nil, fmt.Errorf("checking font name: %w", ErrFontNameNotProvided)
 	}
 
 	allowedAsciiChars := maxAsciiChar - asciiSpace
@@ -49,7 +56,10 @@ func NewFont(fontName string, file *os.File) (*Font, error) {
 		return nil, fmt.Errorf("scanning file: %w", err)
 	}
 
-	f.body = font
+	f := &Font{
+		fontName: fontName,
+		body:     font,
+	}
 	return f, nil
 }
 
@@ -62,9 +72,9 @@ func (f Font) GetChar(r rune) []string {
 	return f.body[index]
 }
 
-func (f Font) Print(text string) error {
+func (f Font) AsciiString(text string) (string, error) {
 	if text == "" {
-		return nil
+		return "", nil
 	}
 
 	var builder strings.Builder
@@ -82,7 +92,7 @@ func (f Font) Print(text string) error {
 			for _, r := range line {
 				char := f.GetChar(r)
 				if char == nil {
-					return fmt.Errorf("getting character: %w", ErrCharNotLoaded)
+					return "", fmt.Errorf("getting character: %w", ErrCharNotLoaded)
 				}
 				line := char[i]
 
@@ -92,8 +102,7 @@ func (f Font) Print(text string) error {
 		}
 	}
 
-	fmt.Print(builder.String())
-	return nil
+	return builder.String(), nil
 }
 
 // SplitByNewline splits a string by newline characters.
@@ -109,4 +118,12 @@ func SplitByNewline(s string) []string {
 	}
 
 	return lines
+}
+
+func (f Font) Print(text string) {
+	if text != "" {
+		return
+	}
+
+	fmt.Print(text)
 }
