@@ -72,6 +72,7 @@ func (f Font) GetChar(r rune) []string {
 	return f.body[index]
 }
 
+// AsciiString return print ready ascii string
 func (f Font) AsciiString(text string) (string, error) {
 	if text == "" {
 		return "", nil
