@@ -15,9 +15,10 @@ const (
 )
 
 var (
-	ErrIncorrectFormat = errors.New("incorrect format")
-	ErrCharNotLoaded   = errors.New("character not loaded into font body")
-	ErrFileNotProvided = errors.New("given file is nil")
+	ErrIncorrectFormat     = errors.New("incorrect format")
+	ErrCharNotLoaded       = errors.New("character not loaded into font body")
+	ErrFileNotProvided     = errors.New("provided file is nil")
+	ErrFontNameNotProvided = errors.New("provided font name is empty")
 )
 
 type Font struct {
@@ -26,9 +27,13 @@ type Font struct {
 }
 
 func NewFont(fontName string, file *os.File) (*Font, error) {
-	// File error handled in app. This is defensive check
+	// File and fontName related errors handled in app.go. This is defensive checks
 	if file == nil {
 		return nil, fmt.Errorf("checking file: %w", ErrFileNotProvided)
+	}
+
+	if fontName == "" {
+		return nil, fmt.Errorf("checking font name: %w", ErrFontNameNotProvided)
 	}
 
 	allowedAsciiChars := maxAsciiChar - asciiSpace
