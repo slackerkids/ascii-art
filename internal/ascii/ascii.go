@@ -122,7 +122,7 @@ func SplitByNewline(s string) []string {
 }
 
 func (f Font) Print(text string) {
-	if text != "" {
+	if text == "" {
 		return
 	}
 
